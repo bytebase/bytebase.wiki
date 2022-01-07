@@ -19,9 +19,13 @@ You don't need to do anything when the upgrade does NOT involve a breaking schem
 
 ## Option 1 - Reset the data
 
-If you are just testing out Bytebase and don't need the existing data, you can just remove the existing data. The data is stored under the [--data](https://docs.bytebase.com/reference/command-line#data-less-than-less-than-directory-greater-than-greater-than) directory. By default, it's the same directory where the bytebase binary runs.
+If you are just testing out Bytebase and don't need the existing data, you can just remove the existing data.
 
-## Running under docker
+## Running using naked bytebase binary (without docker)
+
+The data is stored under the [--data](https://docs.bytebase.com/reference/command-line#data-less-than-less-than-directory-greater-than-greater-than) directory. By default, it's the same directory where the bytebase binary runs.
+
+## Running inside docker
 
 If you run Bytebase using Docker, say you use the following command like our help doc shows:
 
