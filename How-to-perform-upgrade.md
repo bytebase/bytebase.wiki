@@ -28,6 +28,8 @@ The data is stored under the [--data](https://docs.bytebase.com/reference/comman
 * bytebase.db-shm
 * bytebase.db-wal
 
+![Screenshot](https://raw.githubusercontent.com/bytebase/bytebase/main/docs/assets/reset-bytebase-data.png)
+
 ## Running inside docker
 
 If you run Bytebase using Docker, say you use the following command like our help doc shows:
