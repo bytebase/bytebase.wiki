@@ -28,10 +28,10 @@ server {
 }
 ```
 
-Run the following command to check syntax of your updated config file.
+Run the following command to reload your updated config file.
 
 ```bash
-sudo nginx -t
+sudo nginx -s reload
 ```
 
 ---
