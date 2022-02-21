@@ -18,13 +18,30 @@ We cannot change GitLab source code to add the `Access-Control-Allow-Origin: *` 
 
 ## CORS solution with Nginx
 
-Use `add_header` directive to the server block of your Nginx GitLab configuration file.
+Add `add_header` codes directive to the base path location block of your Nginx GitLab configuration file.
 
 ```nginx
 server {
-   ...
-   add_header Access-Control-Allow-Origin *;
-   ...
+  ...
+  location / {
+    add_header 'Access-Control-Allow-Credentials' 'true';
+    add_header 'Access-Control-Allow-Headers' 'Authorization,Accept,Origin,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Content-Range,Range';
+    add_header 'Access-Control-Allow-Methods' 'GET,POST,OPTIONS,PUT,DELETE,PATCH';
+
+    if ($request_method = 'OPTIONS') {
+      add_header 'Access-Control-Allow-Origin' $http_origin;
+      add_header 'Access-Control-Max-Age' 1728000;
+      add_header 'Content-Type' 'text/plain charset=UTF-8';
+      add_header 'Content-Length' 0;
+      return 204;
+    }
+
+    if ($request_method != GET) {
+      add_header 'Access-Control-Allow-Origin' '*';
+    }
+    ...
+  }
+  ...
 }
 ```
 
